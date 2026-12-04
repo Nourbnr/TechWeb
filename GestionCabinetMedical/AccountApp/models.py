@@ -26,9 +26,9 @@ class Doctor(User):
     class Meta:
         verbose_name = "Doctor"
         verbose_name_plural = "Doctors"
-     def __str__(self):
-        return f'DR. {self.first_name} {self.last_name}'
 
+    def __str__(self):
+        return f'DR. {self.first_name} {self.last_name}'
 
 
 def birth_date_validator(date):
@@ -55,7 +55,8 @@ class Specialty(models.Model):
     updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
-        verbose_name = "Specialty"
+        verbose_name = "Spécialité"
         verbose_name_plural = "Spécialités"
+
     def __str__(self):
         return f'{self.name}'

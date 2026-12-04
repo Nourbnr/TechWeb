@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <table>
+      <tr>
+        <th>Username</th>
+        <th>First name</th>
+        <th>Last name</th>
+        <th>License number</th>
+      </tr>
+      {% for doctor in doctors %}
+      <tr>
+        <td>{{ doctor.username }}</td>
+        <td>{{ doctor.first_name }}</td>
+        <td>{{ doctor.last_name }}</td>
+        <td>{{ doctor.license_number }}</td>
+      </tr>
+      {% empty %}
+      <tr>
+        <td colspan="4">Aucun médecin trouvé.</td>
+      </tr>
+      {% endfor %}
+    </table>
+  </body>
+</html>

@@ -35,6 +35,9 @@ class Appointment(models.Model):
     updated_at = models.DateTimeField(auto_now=True)
     appointment_date = models.DateTimeField(blank=False)
 
+    def __str__(self):
+        return f'{self.patient} - {self.doctor} ({self.appointment_date})'
+
     def clean(self):
         modified_date = self._state.adding or not (
             Appointment.objects.filter(
