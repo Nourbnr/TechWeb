@@ -7,12 +7,15 @@
     <title>Document</title>
   </head>
   <body>
-    <table>
+    <h1>{{ titre|default:"Liste des docteurs" }}</h1>
+    <table border="1">
       <tr>
         <th>Username</th>
         <th>First name</th>
         <th>Last name</th>
         <th>License number</th>
+        <th>Phone</th>
+        <th>Specialities</th>
       </tr>
       {% for doctor in doctors %}
       <tr>
@@ -20,6 +23,16 @@
         <td>{{ doctor.first_name }}</td>
         <td>{{ doctor.last_name }}</td>
         <td>{{ doctor.license_number }}</td>
+        <td>{{ doctor.phone }}</td>
+        <td>
+          <ul>
+            {% for s in doctor.specialities.all %}
+            <li>{{ s.name }}</li>
+            {% empty %}
+            <li>Aucune spécialité</li>
+            {% endfor %}
+          </ul>
+        </td>
       </tr>
       {% empty %}
       <tr>

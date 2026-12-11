@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h1>Détails du médecin</h1>
+    <h2>Les informations personnelles</h2>
+    <ul>
+      <li>Username : {{ doctor.username }}</li>
+      <li>Prénom : {{ doctor.first_name }}</li>
+      <li>Nom : {{ doctor.last_name }}</li>
+      <li>Numéro de licence : {{ doctor.license_number }}</li>
+      <li>Téléphone : {{ doctor.phone }}</li>
+      <li>
+        Spécialités :
+        <ul>
+          {% for s in doctor.specialities.all %}
+          <li>{{ s.name }}</li>
+          {% empty %}
+          <li>Aucune spécialité</li>
+          {% endfor %}
+        </ul>
+      </li>
+    </ul>
+
+    <h2>Rendez-vous</h2>
+    <ul>
+      {% for rdv in rdvs %}
+      <li>
+        {{ rdv.appointment_date }} — {{ rdv.patient }} ({{
+        rdv.get_status_display }})
+      </li>
+      {% empty %}
+      <li>Aucun rendez-vous.</li>
+      {% endfor %}
+    </ul>
+    <td><a href="{% url "></a>view details</td>
+  </body>
+</html>
